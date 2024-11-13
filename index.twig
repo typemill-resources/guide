@@ -1,0 +1,29 @@
+{% extends '/layout.twig' %}
+
+{% block title %}{{ metatabs.meta.title }}{% endblock %}
+
+{% block content %}
+
+	{% if home %}
+
+		{% include 'pages/home.twig' %}
+
+	{% elseif item.elementType == 'file' %}
+		
+		{% include 'pages/file.twig' %}
+
+	{% elseif item.elementType == 'folder' and metatabs.meta.glossary %}
+
+		{% include 'pages/glossary.twig' %}
+	
+	{% elseif item.elementType == 'folder' and item.contains == 'pages' %}
+
+		{% include 'pages/folder.twig' %}
+
+	{% elseif item.elementType == 'folder' and item.contains == 'posts' %}
+
+		{% include 'pages/blog.twig' %}
+
+	{% endif %}
+
+{% endblock %}

@@ -1,0 +1,36 @@
+<div class="content w-100 w-70-l pv3 ph4-l pt0-l lh-copy f5 fw3">
+
+	{% if (settings.themes.guide.breadcrumb) or (settings.themes.guide.edit) or (settings.themes.guide.print) %}
+
+		{% include 'partials/headerline.twig' %}	
+
+	{% endif %}
+
+	<article>
+
+		<header>
+			<h1>{{ title }}</h1>
+		</header
+
+		{{ content }}
+
+		{% if (settings.themes.guide.dateIntro) or (settings.themes.guide.author) %}
+
+			{% include 'partials/footerline.twig' %}
+
+		{% endif %}
+
+	</article>
+
+	{% if settings.themes.guide.paging %}
+
+		{% include 'partials/paging.twig' %}
+		
+	{% endif %}
+
+</div>
+
+<!-- Content Navigation (Sticky on the Right) -->
+<div class="dn db-l w-30-l sticky overflow-y-auto vh100 pa2 self-start top-2">
+    <nav id="content-nav" class="list pa0"></nav>
+</div>

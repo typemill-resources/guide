@@ -1,0 +1,8 @@
+<div class="footerline f5 pv3">
+    {% if settings.themes.guide.dateIntro %}
+        <p><time pubdate datetime="{{ published }}">{{ settings.themes.guide.dateIntro }} {{ published|date(settings.themes.guide.dateFormat)  }}</time></p>
+    {% endif %}
+    {% if settings.themes.guide.author %}
+        <p><adress class="pr2">{{ settings.themes.guide.author }} {{ metatabs.meta.author|default(settings.author) }}</adress></p>
+    {% endif %}
+</div>
