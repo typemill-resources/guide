@@ -1,15 +1,17 @@
-/* Toggle Dark Mode */
-document.addEventListener('DOMContentLoaded', () => {
+/* Toggle Darkmode */
+(function() {
     const savedTheme = localStorage.getItem('theme') || 'light';
     applyTheme(savedTheme);
 
     // Attach event listener for dark mode toggle
     const darkModeToggle = document.querySelector('.toggle-darkmode');
-    darkModeToggle.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        applyTheme(newTheme);
-    });
+    if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(newTheme);
+        });
+    }
 
     function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
@@ -21,13 +23,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const iconSun = document.querySelector('.icon-sun');
         const iconMoon = document.querySelector('.icon-moon');
 
-        iconSun.classList.toggle('hidden', theme === 'dark');
-        iconMoon.classList.toggle('hidden', theme !== 'dark');
+        if (iconSun) iconSun.classList.toggle('hidden', theme === 'dark');
+        if (iconMoon) iconMoon.classList.toggle('hidden', theme !== 'dark');
     }
-});
+})();
 
 /* Toggle Sidebar */
-document.addEventListener('DOMContentLoaded', () => {
+(function() {
     const sidebar = document.getElementById('left-column');
     const expandIcon = document.getElementById('expand-icon');
     const collapseIcon = document.getElementById('collapse-icon');
@@ -45,46 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
       expandIcon.classList.add('show');
       sidebar.setAttribute('aria-expanded', 'false');
     });
-});
+})();
 
-
-/* Toggle Navigation Folders */
-document.addEventListener("DOMContentLoaded", function () {
+/* Toggle folders */
+(function() {
     const navigation = document.getElementById("navigation");
-
-    function initializeFolderStates() {
-        const folders = document.querySelectorAll(".folder");
-
-        folders.forEach(folder => {
-            const id = folder.getAttribute("data-id");
-            const isOpen = localStorage.getItem(`folder-${id}`) === "true";
-            const content = folder.querySelector("ul");
-
-            if (content) {
-                if (folder.classList.contains("active") || folder.classList.contains("activeParent")) {
-                    folder.classList.add("open");
-                } else if (isOpen) {
-                    folder.classList.add("open");
-                } else {
-                    folder.classList.remove("open");
-                }
-
-                // Ensure nested folders inside this folder are closed unless active
-                const nestedFolders = content.querySelectorAll(".folder");
-                nestedFolders.forEach(nestedFolder => {
-                    if (!nestedFolder.classList.contains("active") && !nestedFolder.classList.contains("activeParent")) {
-                        nestedFolder.classList.remove("open");
-                    }
-                });
-            }
-        });
-
-        navigation.classList.add("visible");
-    }
 
     function toggleFolder(event) {
         const toggle = event.target.closest(".folder-toggle");
-        console.info(toggle);
         if (!toggle) return;
 
         const folder = toggle.closest(".folder");
@@ -97,21 +67,20 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Initialize the folder states on page load
-    initializeFolderStates();
-
     // Listen for clicks to toggle folders
     navigation.addEventListener("click", toggleFolder);
-});
 
+    // Mark navigation as visible after initialization
+    navigation.classList.add("visible");
+})();
 
 /* Content Navigation */
-window.addEventListener("load", () => {
+(function() {
     const article = document.querySelector("main");
+    const navContainer = document.getElementById("content-nav");
 
-    if (article) {
+    if (article && navContainer) {
         const headings = Array.from(article.querySelectorAll("h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]"));
-        const navContainer = document.getElementById("content-nav");
 
         const tocFragment = document.createDocumentFragment();
 
@@ -145,4 +114,4 @@ window.addEventListener("load", () => {
         window.addEventListener("scroll", updateActiveLink);
         updateActiveLink();
     }
-});
+})();

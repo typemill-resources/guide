@@ -12,12 +12,15 @@
     {{ assets.renderMeta() }}
 
     <script>
+      
+      /* set mode dark or light */
       (function () {
         const savedTheme = localStorage.getItem('theme');
         if (savedTheme) {
           document.documentElement.setAttribute('data-theme', savedTheme);
         }
       })();
+
     </script>
 
     <style>
@@ -79,13 +82,11 @@
     {% block stylesheets %}
 
         <link rel="stylesheet" href="{{ base_url }}/themes/guide/css/tachyons.min.css">
-        <link rel="stylesheet" href="{{ base_url }}/themes/guide/css/guide.css?13">
+        <link rel="stylesheet" href="{{ base_url }}/themes/guide/css/guide.css?2024115">
 
         {{ assets.renderCSS() }}
 
     {% endblock %}
-
-    <script src="{{ base_url }}/themes/guide/js/guide.js?20241101"></script>
 
 </head>
 <body class="">
@@ -147,33 +148,28 @@
                     </div>
 
                     <!-- Toolbar -->
-                    <div class="toolbar flex justify-between pa3 mv2 mv4-l">
-                        <div>
-                            <span class="toolbar-icon f4 toggle-darkmode mr2">
-                                <svg class="icon icon-sun pointer hidden"><use xlink:href="#icon-sun"></use></svg>
-                                <svg class="icon icon-moon pointer hidden"><use xlink:href="#icon-moon"></use></svg>
-                            </span>
+                    <div class="toolbar flex items-center pa3 mv2 mv4-l">
 
-                            {% if widgets %}
-                                <div class="widgetcontainer">
-                                {% for index,widget in widgets %}
-                                    <div id="{{ index }}" class="mt4-l mt3">
-                                        {{ widget }}
-                                    </div>
-                                {% endfor %}
+                        {% if widgets %}
+                            {% for index,widget in widgets %}
+                                <div id="{{ index }}" class="toolbar-icon f4 mr3">
+                                    {{ widget }}
                                 </div>
-                            {% endif %}
+                            {% endfor %}
+                        {% endif %}
 
+                        {% if is_loggedin() %}
+                            <span class="toolbar-icon f4 mr3">
+                                <a href="{{base_url}}/tm/account">
+                                    <svg class="icon baseline icon-user"><use xlink:href="#icon-user"></use></svg>
+                                </a>
+                            </span>
+                        {% endif %}
 
-                            {% if is_loggedin() %}
-                                <span class="toolbar-icon f4 mr2">
-                                    <a href="{{base_url}}/tm/account">
-                                        <svg class="icon baseline icon-user w1 h1 mt2"><use xlink:href="#icon-user"></use></svg>
-                                    </a>
-                                </span>
-                            {% endif %}
-
-                        </div>
+                        <span class="toolbar-icon f4 toggle-darkmode mr3">
+                            <svg class="icon icon-sun pointer hidden"><use xlink:href="#icon-sun"></use></svg>
+                            <svg class="icon icon-moon pointer hidden"><use xlink:href="#icon-moon"></use></svg>
+                        </span>
 
                     </div>
 
@@ -182,6 +178,36 @@
                         {% include 'partials/navigation.twig' %}
                     </nav>
                 </div>
+                <script>
+                   /* initially open or close navigation */
+                   (function() {
+                        const folders = document.querySelectorAll(".folder");
+                        folders.forEach(folder => {
+                            const id = folder.getAttribute("data-id");
+                            const isOpen = localStorage.getItem(`folder-${id}`) === "true";
+                            const content = folder.querySelector("ul");
+
+                            if (content) {
+                                if (folder.classList.contains("active") || folder.classList.contains("activeParent")) {
+                                    folder.classList.add("open");
+                                } else if (isOpen) {
+                                    folder.classList.add("open");
+                                } else {
+                                    folder.classList.remove("open");
+                                }
+
+                                // Ensure nested folders inside this folder are closed unless active
+                                const nestedFolders = content.querySelectorAll(".folder");
+                                nestedFolders.forEach(nestedFolder => {
+                                    if (!nestedFolder.classList.contains("active") && !nestedFolder.classList.contains("activeParent")) {
+                                        nestedFolder.classList.remove("open");
+                                    }
+                                });
+                            }
+                        });
+                    })();                    
+                </script>
+
             </aside>
 
             <!-- Main Wrapper -->
@@ -224,6 +250,8 @@
     </div>
 
         {% block javascripts %}
+
+            <script src="{{ base_url }}/themes/guide/js/guide.js?20241115"></script>
 
             {{ assets.renderJS() }}
 
