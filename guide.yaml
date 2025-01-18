@@ -1,14 +1,9 @@
 name: Guide Theme
-version: 1.0.0
+version: 1.1.0
 description: Guide is a an elegant and modern theme for documentations, manuals and knowledge bases. 
 author: Sebastian
 homepage: https://trendschau.net
 license: MAKER
-
-# max wdith for images
-# table style
-# 3 custom icons
-# folder: list subpages
 
 settings:
     logotext: true
@@ -45,13 +40,21 @@ readymades:
       colorFooterLinksDark: '#ffae00'
       blogimage: true
       chapnum: false
-      breadcrumb: false
-      paging: false
+      breadcrumb: true
+      paging: true
+      foldernav: true
       print: false
       edit: ''
       author: ''
       dateIntro: ''
       dateFormat: ''
+      footercolumns:
+        - footer1
+        - footer2
+        - footer3
+      footer1: "### About This Website\n\nThis website provides insights, updates, and resources for Typemill, a CMS for creating user manuals and documentation."
+      footer2: "### Useful Links\n\n-  [Home](#)\n-  [Features](#)\n-  [Plugins](#)\n-  [Themes](#)\n-  [Roadmap](#)"
+      footer3: "### Support & Contact\n\n- [Help Center](#)\n- [Community Forum](#)\n- [Contact Us](#)\n- [Follow Us on Twitter](#)\n- [GitHub Repository](#)"
   pastel: 
     name: 'PASTEL'
     description: 'A theme with pastel colors and all additional infos activated.'
@@ -124,9 +127,125 @@ readymades:
       author: ''
       dateIntro: ''
       dateFormat: ''
+  notion: 
+    name: 'NOTION-LIKE'
+    description: 'Clean black&white design with centered content similar to the notion help center'
+    settings:
+      containersize: 'mw9 center'
+      rightcolumnsize: mw9
+      logoimg: true
+      logotext: true
+      font: 'BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif'
+      fontheadline: 'BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif'
+      colorBrand: lightseagreen
+      colorBodyBackground: '#ffffff'
+      colorLeftColumnBackground: '#ffffff'
+      colorRightColumnBackground: '#ffffff'
+      colorLeftColumnLinks: '#333333'
+      colorRightColumnLinks: '#007acc'
+      colorLeftColumnHover: '#e0e0e0'
+      colorRightColumnText: '#333333'
+      colorFooterBackground: '#ffffff'
+      colorFooterText: '#333333'
+      colorFooterLinks: '#007acc'
+      colorBrandDark: darkseagreen
+      colorLeftColumnBackgroundDark: '#2c2c2c'
+      colorRightColumnBackgroundDark: '#1e1e1e'
+      colorLeftColumnLinksDark: '#ccccc'
+      colorRightColumnTextDark: '#d3d3d3'
+      colorLeftColumnHoverDark: '#444444'
+      colorRightColumnLinksDark: '#4da8da'
+      colorFooterBackgroundDark: '#1a1a1a'
+      colorFooterTextDark: '#d3d3d3'
+      colorFooterLinksDark: '#ffae00'
+      blogimage: true
+      chapnum: false
+      breadcrumb: true
+      paging: true
+      foldernav: true
+      print: false
+      edit: ''
+      author: ''
+      dateIntro: ''
+      dateFormat: ''
+      footercolumns:
+        - footer1
+        - footer2
+        - footer3
+      footer1: "### About This Website\n\nThis website provides insights, updates, and resources for Typemill, a CMS for creating user manuals and documentation."
+      footer2: "### Useful Links\n\n-  [Home](#)\n-  [Features](#)\n-  [Plugins](#)\n-  [Themes](#)\n-  [Roadmap](#)"
+      footer3: "### Support & Contact\n\n- [Help Center](#)\n- [Community Forum](#)\n- [Contact Us](#)\n- [Follow Us on Twitter](#)\n- [GitHub Repository](#)"
+  compactblue: 
+    name: 'COMPACT BLUE'
+    description: 'A centered and compact layout with a cadetblue background.'
+    settings:
+      containersize: 'mw9 center'
+      rightcolumnsize: mw8
+      logoimg: true
+      logotext: true
+      font: 'BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif'
+      fontheadline: 'BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif'
+      colorBrand: cadetblue
+      colorBodyBackground: cadetblue
+      colorLeftColumnBackground: '#f5f5f5'
+      colorRightColumnBackground: '#ffffff'
+      colorLeftColumnLinks: '#333333'
+      colorRightColumnLinks: '#007acc'
+      colorLeftColumnHover: '#e0e0e0'
+      colorRightColumnText: '#333333'
+      colorFooterBackground: '#333333'
+      colorFooterText: '#f5f5f5'
+      colorFooterLinks: '#00aced'
+      colorBrandDark: cadetblue
+      colorBodyBackgroundDark: '#1e1e1e'
+      colorLeftColumnBackgroundDark: '#2c2c2c'
+      colorRightColumnBackgroundDark: '#1e1e1e'
+      colorLeftColumnLinksDark: '#ccccc'
+      colorRightColumnTextDark: '#d3d3d3'
+      colorLeftColumnHoverDark: '#444444'
+      colorRightColumnLinksDark: '#4da8da'
+      colorFooterBackgroundDark: '#1a1a1a'
+      colorFooterTextDark: '#d3d3d3'
+      colorFooterLinksDark: '#ffae00'
+      blogimage: true
+      chapnum: false
+      breadcrumb: false
+      paging: false
+      print: false
+      edit: ''
+      author: ''
+      dateIntro: ''
+      dateFormat: ''
+      footercolumns:
+          - footer1
+          - footer2
+          - footer3
+      footer1: "### About This Website\n\nThis website provides insights, updates, and resources for Typemill, a CMS for creating user manuals and documentation."
+      footer2: "### Useful Links\n\n-  [Home](#)\n-  [Features](#)\n-  [Plugins](#)\n-  [Themes](#)\n-  [Roadmap](#)"
+      footer3: "### Support & Contact\n\n- [Help Center](#)\n- [Community Forum](#)\n- [Contact Us](#)\n- [Follow Us on Twitter](#)\n- [GitHub Repository](#)"
 
 forms:
   fields:
+
+    fieldsetlayout:
+      type: fieldset
+      legend: 'Layout'
+      fields:
+        containersize:
+          type: radio
+          label: 'Size of website layout'
+          css: 'lg:w-full'
+          options:
+            'w-full': 'full size'
+            'mw10 center': 'centered wide (116rem)'
+            'mw9 center': 'centered narrow (96rem)'
+        rightcolumnsize:
+          type: radio
+          label: 'Size of right content column'
+          css: 'lg:w-full'
+          options:
+            'mw9': 'centered wide (96rem)'
+            'mw8': 'centered narrow (64rem)'
 
     fieldsetLogo:
       type: fieldset
@@ -197,6 +316,12 @@ forms:
           placeholder: 'lightseagreen'
           css: 'lg:w-full'
 
+        colorBodyBackground:
+          type: text
+          label: 'BODY: background color (only visibly for centered layouts)'
+          placeholder: '#ffffff'
+          css: 'lg:w-full'
+
         colorLeftColumnBackground:
           type: text
           label: 'LEFT COLUMN: background color'
@@ -256,6 +381,12 @@ forms:
           placeholder: 'darkseagreen'
           css: 'lg:w-full'
 
+        colorBodyBackgroundDark:
+          type: text
+          label: 'BODY: background color (only visibly for centered layouts)'
+          placeholder: '#1e1e1e'
+          css: 'lg:w-full'
+
         colorLeftColumnBackgroundDark:
           type: text
           label: 'LEFT COLUMN: background color'
@@ -305,6 +436,27 @@ forms:
           placeholder: '#00acee'
           css: 'lg:w-full'
 
+    fieldsetToolbar:
+      type: fieldset
+      legend: 'Toolbar'
+      fields:
+        defaultmode:
+          type: radio
+          label: 'Default mode'
+          options:
+            'lightmode': 'Light mode'
+            'darkmode': 'dark mode'
+        print:
+          type: checkbox
+          label: 'Print Icon'
+          checkboxlabel: 'Add a print icon.'
+        edit:
+          type: text
+          label: 'Edit Icon'
+          placeholder: 'https://github.com/typemill/documentation'
+          description: 'Add the base url to the content repository (e.g. github).'
+
+
     fieldsetContent:
       type: fieldset
       legend: 'Content'
@@ -325,15 +477,15 @@ forms:
           type: checkbox
           label: 'Paging'
           checkboxlabel: 'Add previous/next-links below the content'
-        print:
+        foldernav:
           type: checkbox
-          label: 'Print Icon'
-          checkboxlabel: 'Add a print icon.'
-        edit:
+          label: 'Folder Navigation'
+          checkboxlabel: 'Below the content in folders add a link-tree with subpages and subfolders.'
+        readmore:
           type: text
-          label: 'Edit Icon'
-          placeholder: 'https://github.com/typemill/documentation'
-          description: 'Add the base url to the content repository (e.g. github).'
+          label: 'Text for read more'
+          placeholder: 'read more'
+          description: 'Text for read more above the folder navigation'
         author:
           type: text
           label: 'Author line'

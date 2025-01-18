@@ -10,7 +10,7 @@
 
 		<header>
 			<h1>{{ title }}</h1>
-		</header
+		</header>
 
 		{{ content }}
 
@@ -22,7 +22,11 @@
 
 	</article>
 
-	{% if settings.themes.guide.paging %}
+	{% if settings.themes.guide.foldernav %}
+
+		{% include 'partials/foldernav.twig' %}
+
+	{% elseif settings.themes.guide.paging %}
 
 		{% include 'partials/paging.twig' %}
 		

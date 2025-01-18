@@ -1,6 +1,6 @@
 {% if settings.themes.guide.footercolumns is not empty %}
  
-	<footer class="w-100 lh-copy">
+	<div class="w-100 lh-copy {{ containersize }}">
 		<div class="center pv3 flex-l">
 			{% for column,key in settings.themes.guide.footercolumns %}
 
@@ -12,7 +12,7 @@
 
 			{% endfor %}
 		</div>
-	</footer>
+	</div>
 
 {% endif %}
 

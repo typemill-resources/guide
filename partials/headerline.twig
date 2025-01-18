@@ -16,17 +16,4 @@
 
 	{% endif %}
 
-	{% if (settings.themes.guide.edit) or (settings.themes.guide.print) %}
-
-		<div class="absolute right-0 top-0">
-	        {% if settings.themes.guide.edit %}
-	            <a class="link" title="edit" href="{{ settings.themes.guide.edit }}{{ item.path }}"><svg class="icon baseline icon-pencil"><use xlink:href="#icon-pencil"></use></svg></a>
-	        {% endif %}
-	        {% if settings.themes.guide.print %}
-	            <a class="link ml2" title="open printer dialogue" href="#" onclick="if (window.print) {window.print();}"><svg class="icon baseline icon-printer"><use xlink:href="#icon-printer"></use></svg></a>
-	        {% endif %}
-	    </div>
-
-	{% endif %}
-
 </div>

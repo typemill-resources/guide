@@ -2,20 +2,26 @@
  *    VARIABLES  *
  *****************/
 body {
-    background-color: var(--colorRightColumnBackground);
+    background-color: var(--colorBodyBackground);
     color: var(--colorRightColumnText);
     font-family: var(--font-body);
 }
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-headline);
 }
-.left-column, .post li {
+.left-column, 
+.post li {
     background-color: var(--colorLeftColumnBackground);
 }
-.left-column, .left-column a, .sidebar-toggle a {
+.left-column, 
+.left-column a, 
+.sidebar-toggle a,
+.foldernav a{
     color: var(--colorLeftColumnLinks);
 }
-.left-column .nav-list a:hover, .left-column .nav-list .active a {
+.left-column .nav-list a:hover, 
+.left-column .nav-list .active a, 
+.foldernav a:hover{
     background-color: var(--colorLeftColumnHover);
 }
 .left-column .nav-list .active a{
@@ -24,13 +30,15 @@ h1, h2, h3, h4, h5, h6 {
 .sidebar-toggle{
     background-color: var(--colorLeftColumnBackground);    
 }
+.right-column{
+    background-color: var(--colorRightColumnBackground);    
+}
 @media (min-width: 1000px) {
     .sidebar-toggle{
         background-color: transparent;
     }
 }
 main {
-    background-color: var(--colorRightColumnBackground);
     color: var(--colorRightColumnText);
 }
 main a {
@@ -48,10 +56,24 @@ main #content-nav a{
     border-left-color: var(--colorLeftColumnHover);
     color: var(--colorRightColumnText);
 }
+.left-column{
+    border-right:1px solid;
+    border-color: var(--colorLeftColumnHover);    
+}
 .toolbar{
     border-top:1px solid;
     border-bottom:1px solid;
     border-color: var(--colorLeftColumnHover);
+}
+.foldernav li{
+    border-top:1px solid;
+    border-bottom:1px solid;
+    margin-bottom: -1px;
+    border-color: var(--colorLeftColumnHover);    
+}
+.readmore{
+    color: var(--colorLeftColumnHover);
+    text-transform: uppercase;
 }
 #content-nav a:hover,
 #content-nav a.visible {
@@ -231,6 +253,9 @@ html {
 .vh100{
   height: calc(100vh - 2rem);
 }
+.mw10{
+    max-width: 116rem;
+}
 
 
 /************************************
@@ -283,7 +308,7 @@ article code{
 pre > code{
     font-size: 0.9em;
     padding: 1em;
-    display: inline-block;
+    display: block;
 }
 pre > code.language-pagebreak{
     display: none;

@@ -11,15 +11,23 @@
 
     {{ assets.renderMeta() }}
 
+    {% set defaultmode = (settings.themes.guide.defaultmode == 'darkmode') ? 'dark' : 'light' %}
+
     <script>
-      
-      /* set mode dark or light */
-      (function () {
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-          document.documentElement.setAttribute('data-theme', savedTheme);
-        }
-      })();
+
+        /* Immediate Theme Application */
+        (function() {
+            // Get saved theme from localStorage, or use the default mode from the server
+            const savedTheme = localStorage.getItem('theme') || '{{ defaultmode|e('js') }}';
+
+            // Apply the theme immediately
+            document.documentElement.setAttribute('data-theme', savedTheme);
+
+            // Save the theme to localStorage (if not already saved)
+            if (!localStorage.getItem('theme')) {
+                localStorage.setItem('theme', savedTheme);
+            }
+        })();
 
     </script>
 
@@ -46,6 +54,8 @@
 
             /* Light Theme */
             --colorBrand: {{ settings.themes.guide.colorBrand|default('lightseagreen') }};
+
+            --colorBodyBackground: {{ settings.themes.guide.colorBodyBackground|default('#ffffff') }};
             
             --colorLeftColumnBackground: {{ settings.themes.guide.colorLeftColumnBackground|default('#f5f5f5') }};
             --colorLeftColumnLinks: {{ settings.themes.guide.colorLeftColumnLinks|default('#333333') }};
@@ -57,12 +67,14 @@
             
             --colorFooterBackground: {{ settings.themes.guide.colorFooterBackground|default('#333333') }};
             --colorFooterText: {{ settings.themes.guide.colorFooterText|default('#f5f5f5') }};
-            --colorFooterLinks: {{ settings.themes.guide.colorFooterLinks|default('#00aced') }};
+            --colorFooterLinks: {{ settings.themes.guide.colorFooterLinks|default('#00aced') }};        
         }
 
         /* Dark Theme */
         [data-theme="dark"] {
             --colorBrand: {{ settings.themes.guide.colorBrandDark|default('teal') }};
+
+            --colorBodyBackground: {{ settings.themes.guide.colorBodyBackgroundDark|default('#1a1a1a') }};
             
             --colorLeftColumnBackground: {{ settings.themes.guide.colorLeftColumnBackgroundDark|default('#333333') }};
             --colorLeftColumnLinks: {{ settings.themes.guide.colorLeftColumnLinksDark|default('#cccccc') }};
@@ -79,6 +91,9 @@
 
     </style>
 
+    {% set containersize = settings.themes.guide.containersize|default("w-full") %}
+    {% set rightcolumnsize = settings.themes.guide.rightcolumnsize|default("mw8") %}
+
     {% block stylesheets %}
 
         <link rel="stylesheet" href="{{ base_url }}/themes/guide/css/tachyons.min.css">
@@ -89,7 +104,7 @@
     {% endblock %}
 
 </head>
-<body class="">
+<body>
 
     <svg style="position: absolute; width: 0; height: 0; overflow: hidden" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
         <defs>
@@ -123,7 +138,7 @@
     <div class="flex flex-column min-vh-100">
 
         <!-- Content Wrapper for Left and Right Columns -->
-        <div class="flex-grow-1 flex">
+        <div class="flex-grow-1 flex w-100 {{ containersize }}">
 
             <!-- Left Column -->
             <aside id="left-column" class="left-column w-30 vh-100 overflow-y-auto top-0">
@@ -158,6 +173,23 @@
                             {% endfor %}
                         {% endif %}
 
+                        <span class="toolbar-icon f4 toggle-darkmode mr3">
+                            <svg class="icon icon-sun pointer hidden"><use xlink:href="#icon-sun"></use></svg>
+                            <svg class="icon icon-moon pointer hidden"><use xlink:href="#icon-moon"></use></svg>
+                        </span>
+
+                        {% if settings.themes.guide.edit %}
+                            <span class="toolbar-icon f4 mr3">
+                                <a class="link" title="edit" href="{{ settings.themes.guide.edit }}{{ item.path }}"><svg class="icon baseline icon-pencil"><use xlink:href="#icon-pencil"></use></svg></a>
+                            </span>
+                        {% endif %}
+
+                        {% if settings.themes.guide.print %}
+                            <span class="toolbar-icon f4 mr3">
+                                <a class="link" title="open printer dialogue" href="#" onclick="if (window.print) {window.print();}"><svg class="icon baseline icon-printer"><use xlink:href="#icon-printer"></use></svg></a>
+                            </span>
+                        {% endif %}
+
                         {% if is_loggedin() %}
                             <span class="toolbar-icon f4 mr3">
                                 <a href="{{base_url}}/tm/account">
@@ -165,11 +197,6 @@
                                 </a>
                             </span>
                         {% endif %}
-
-                        <span class="toolbar-icon f4 toggle-darkmode mr3">
-                            <svg class="icon icon-sun pointer hidden"><use xlink:href="#icon-sun"></use></svg>
-                            <svg class="icon icon-moon pointer hidden"><use xlink:href="#icon-moon"></use></svg>
-                        </span>
 
                     </div>
 
@@ -214,7 +241,7 @@
             <div class="right-column w-100">
 
                 <!-- Logo and Switch -->
-                <div class="sidebar-toggle ph3 pv4 pb0-l flex items-center">
+                <div class="sidebar-toggle {{ rightcolumnsize }} ph3 pv4 pb0-l flex items-center">
                     <div id="expand-icon" class="expand-icon f5 pointer pv1 mt1">
                         <svg class="icon icon-menu"><use xlink:href="#icon-menu"></use></svg>
                     </div>
@@ -231,7 +258,7 @@
                 </div>
 
                 <!-- Right Column (Main Content with Sticky Navigation) -->
-                <main class="w-100 mw8 pa3 ph4-l pt0-l flex-l center">
+                <main class="w-100 {{ rightcolumnsize }} pa3 ph4-l pt0-l flex-l center">
                     <!-- Main Content -->
                     {% block content %}{% endblock %}
                     
@@ -241,7 +268,7 @@
 
         </div>
 
-        <footer class="w-100 pa3 bt tc">
+        <footer class="w-100 bt tc">
 
             {% include 'partials/footer.twig' %}
 

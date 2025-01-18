@@ -1,17 +1,5 @@
 /* Toggle Darkmode */
 (function() {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    applyTheme(savedTheme);
-
-    // Attach event listener for dark mode toggle
-    const darkModeToggle = document.querySelector('.toggle-darkmode');
-    if (darkModeToggle) {
-        darkModeToggle.addEventListener('click', () => {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            applyTheme(newTheme);
-        });
-    }
 
     function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
@@ -26,6 +14,21 @@
         if (iconSun) iconSun.classList.toggle('hidden', theme === 'dark');
         if (iconMoon) iconMoon.classList.toggle('hidden', theme !== 'dark');
     }
+
+    // Initial setup: update icons based on the applied theme
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    updateIconVisibility(currentTheme);
+
+    // Attach event listener for dark mode toggle
+    const darkModeToggle = document.querySelector('.toggle-darkmode');
+    if (darkModeToggle) {
+        darkModeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(newTheme);
+        });
+    }
+
 })();
 
 /* Toggle Sidebar */
@@ -72,6 +75,34 @@
 
     // Mark navigation as visible after initialization
     navigation.classList.add("visible");
+})();
+
+/* Toggle foldernavi */
+(function() {
+    const foldernav = document.getElementById("foldernav");
+
+    if(foldernav)
+    {
+        function toggleFolder(event) {
+            const toggle = event.target.closest(".folder-toggle");
+            if (!toggle) return;
+
+            const folder = toggle.closest(".folder");
+            const id = folder.getAttribute("data-id");
+            const content = folder.querySelector("ul");
+
+            if (content) {
+                const isOpen = folder.classList.toggle("open");
+            }
+        }
+
+        // Listen for clicks to toggle folders
+        foldernav.addEventListener("click", toggleFolder);
+
+        // Mark navigation as visible after initialization
+        foldernav.classList.add("visible");
+    }
+
 })();
 
 /* Content Navigation */
