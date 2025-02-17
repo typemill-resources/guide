@@ -596,6 +596,10 @@ a.tm-download:hover::before{
 .indent-l-4{ padding-left:4rem; }
 .indent-l-5{ padding-left:4.5rem; }
 .indent-l-6{ padding-left:5rem; }
+.indent-l-7{ padding-left:5.5rem; }
+.indent-l-8{ padding-left:5.8rem; }
+.indent-l-9{ padding-left:6.3rem; }
+.indent-l-10{ padding-left:6.5rem; }
 
 .b--solid-hover:hover,.b--solid-hover:focus,.b--solid-hover:active{
     border-style: solid;
