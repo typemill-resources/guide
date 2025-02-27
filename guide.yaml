@@ -246,6 +246,11 @@ forms:
           options:
             'mw9': 'centered wide (96rem)'
             'mw8': 'centered narrow (64rem)'
+        leftcolumnheight:
+          type: checkbox
+          label: 'Left Column Full Height'
+          checkboxlabel: 'Enable this option to extend the left column to full height and remove its scrollbar.'
+          css: 'lg:w-full'
 
     fieldsetLogo:
       type: fieldset
@@ -450,12 +455,10 @@ forms:
           type: checkbox
           label: 'Print Icon'
           checkboxlabel: 'Add a print icon.'
-        edit:
-          type: text
-          label: 'Edit Icon'
-          placeholder: 'https://github.com/typemill/documentation'
-          description: 'Add the base url to the content repository (e.g. github).'
-
+        editorlink:
+          type: checkbox
+          label: 'Editor Icon'
+          checkboxlabel: 'Add a an icon for authors to switch to the editor.'
 
     fieldsetContent:
       type: fieldset
@@ -503,6 +506,25 @@ forms:
           options:
             'm/d/Y': 01/20/2020
             'd.m.Y': 20.01.2020
+
+    fieldsetGit:
+      type: fieldset
+      legend: 'Edit on Git'
+      fields:
+        edit:
+          type: text
+          label: 'Link to Git Repository'
+          placeholder: 'https://github.com/typemill/documentation'
+          description: 'Add the base url to the content repository (e.g. github).'
+        editlabel:
+          type: text
+          label: 'Link label'
+          placeholder: 'Edit on GitHub'
+        editintro:
+          type: textarea
+          label: 'Intro text (markdown)'
+          placeholder: "## Improve on GitHub\n\nHelp us to improve this page and edit it on GitHub."
+          description: 'Text in box above the link-button'
 
     fieldsetfooter:
       type: fieldset

@@ -34,6 +34,9 @@
     <style>
         :root {
 
+            /* left column height */
+            --leftColumnHeight: {{ settings.themes.guide.leftcolumnheight ? 'auto' : '100vh' }};
+
             /* Notices */
             --colorNotice1Border: {{ settings.themes.guide.colorNoticeGrayscale ? '#000' : '#f65a3c' }};
             --colorNotice1Text: {{ settings.themes.guide.colorNoticeGrayscale ? '#333' : '#333333' }};
@@ -141,7 +144,7 @@
         <div class="flex-grow-1 flex w-100 {{ containersize }}">
 
             <!-- Left Column -->
-            <aside id="left-column" class="left-column w-30 vh-100 overflow-y-auto top-0">
+            <aside id="left-column" class="left-column w-30 overflow-y-auto top-0">
 
                 <div class="left-column-inner w6 pa3">
 
@@ -178,12 +181,6 @@
                             <svg class="icon icon-moon pointer hidden"><use xlink:href="#icon-moon"></use></svg>
                         </span>
 
-                        {% if settings.themes.guide.edit %}
-                            <span class="toolbar-icon f4 mr3">
-                                <a class="link" title="edit" href="{{ settings.themes.guide.edit }}{{ item.path }}"><svg class="icon baseline icon-pencil"><use xlink:href="#icon-pencil"></use></svg></a>
-                            </span>
-                        {% endif %}
-
                         {% if settings.themes.guide.print %}
                             <span class="toolbar-icon f4 mr3">
                                 <a class="link" title="open printer dialogue" href="#" onclick="if (window.print) {window.print();}"><svg class="icon baseline icon-printer"><use xlink:href="#icon-printer"></use></svg></a>
@@ -191,11 +188,19 @@
                         {% endif %}
 
                         {% if is_loggedin() %}
+
+                            {% if settings.themes.guide.editorlink and is_allowed('content', 'edit') %}
+                                <span class="toolbar-icon f4 mr3">
+                                    <a class="link" title="switch to editor" href="{{ base_url }}/tm/content/visual{{ item.urlRelWoF }}"><svg class="icon baseline icon-pencil"><use xlink:href="#icon-pencil"></use></svg></a>
+                                </span>
+                            {% endif %}
+
                             <span class="toolbar-icon f4 mr3">
                                 <a href="{{base_url}}/tm/account">
                                     <svg class="icon baseline icon-user"><use xlink:href="#icon-user"></use></svg>
                                 </a>
                             </span>
+
                         {% endif %}
 
                     </div>

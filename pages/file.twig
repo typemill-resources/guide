@@ -22,6 +22,19 @@
 
 	</article>
 
+    {% if settings.themes.guide.edit %}
+
+        <div class="editbox f5 w-full pa3 mt5 mb5">
+
+            {{ markdown(settings.themes.guide.editintro) }}
+
+            <p>
+            	<a class="underline-off link mv1 pv2 ph3 ba dim dib" title="edit" href="{{ settings.themes.guide.edit }}{{ item.path }}">{{ settings.themes.guide.editlabel|default('Edit this page') }}</a>
+            <p>
+        </div>
+
+    {% endif %}
+
 	{% if settings.themes.guide.paging %}
 
 		{% include 'partials/paging.twig' %}
