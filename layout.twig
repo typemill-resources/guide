@@ -189,7 +189,7 @@
 
                         {% if is_loggedin() %}
 
-                            {% if settings.themes.guide.editorlink and is_allowed('content', 'edit') %}
+                            {% if settings.themes.guide.editorlink %}
                                 <span class="toolbar-icon f4 mr3">
                                     <a class="link" title="switch to editor" href="{{ base_url }}/tm/content/visual{{ item.urlRelWoF }}"><svg class="icon baseline icon-pencil"><use xlink:href="#icon-pencil"></use></svg></a>
                                 </span>
