@@ -459,6 +459,7 @@ forms:
           type: checkbox
           label: 'Editor Icon'
           checkboxlabel: 'Add a an icon for authors to switch to the editor.'
+          description: 'IMPORTANT: You have to activate the page restrictions in > system > access to make this work.'
 
     fieldsetContent:
       type: fieldset
