@@ -186,10 +186,10 @@
                                 <a class="link" title="open printer dialogue" href="#" onclick="if (window.print) {window.print();}"><svg class="icon baseline icon-printer"><use xlink:href="#icon-printer"></use></svg></a>
                             </span>
                         {% endif %}
-
+                        
                         {% if is_loggedin() %}
 
-                            {% if settings.themes.guide.editorlink %}
+                            {% if settings.themes.guide.editorlink and is_allowed('content', 'edit') %}
                                 <span class="toolbar-icon f4 mr3">
                                     <a class="link" title="switch to editor" href="{{ base_url }}/tm/content/visual{{ item.urlRelWoF }}"><svg class="icon baseline icon-pencil"><use xlink:href="#icon-pencil"></use></svg></a>
                                 </span>

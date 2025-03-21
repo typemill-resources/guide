@@ -1,3 +1,5 @@
+{% set published = metatabs.meta.manualdate ? metatabs.meta.manualdate : metatabs.meta.modified %}
+
 <div class="footerline f5 pv3">
     {% if settings.themes.guide.dateIntro %}
         <p><time pubdate datetime="{{ published }}">{{ settings.themes.guide.dateIntro }} {{ published|date(settings.themes.guide.dateFormat)  }}</time></p>

@@ -428,6 +428,20 @@ figcaption{
     margin: 0 0 0 0;
 }
 
+@media (min-width: 40em) {
+    figure.right {
+        width: auto;
+        float: right;
+        margin: 0 0 2em 2em;
+    }
+    figure.left {
+        width: auto;
+        float: left;
+        margin: 0 2em 2em 0;
+    }
+}
+
+
 /************************************
 *           TYPEMILL-ELEMENTS       *
 ************************************/
