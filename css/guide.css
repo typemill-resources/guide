@@ -658,7 +658,7 @@ form fieldset{
 form label{
     width: 100%;
     display: block;
-    color: #333;
+    color: var(--colorRightColumnText);
     margin-top: 1.5em;
 }
 form input, form textarea{
