@@ -1,5 +1,5 @@
 name: Guide Theme
-version: 1.2.4
+version: 1.3.0
 description: Guide is a an elegant and modern theme for documentations, manuals and knowledge bases. 
 author: Sebastian
 homepage: https://trendschau.net
@@ -246,11 +246,6 @@ forms:
           options:
             'mw9': 'centered wide (96rem)'
             'mw8': 'centered narrow (64rem)'
-        leftcolumnheight:
-          type: checkbox
-          label: 'Left Column Full Height'
-          checkboxlabel: 'Enable this option to extend the left column to full height and remove its scrollbar.'
-          css: 'lg:w-full'
 
     fieldsetLogo:
       type: fieldset
@@ -265,6 +260,45 @@ forms:
           type: checkbox
           label: 'Show Text Logo'
           checkboxlabel: 'Show the website title as logo from the system settings.'
+          css: 'lg:w-full'
+
+    fieldsetheadernav:
+      type: fieldset
+      legend: 'Header Navigation'
+      fields:
+        headernav:
+          type: checkbox
+          label: 'Header Navigation'
+          checkboxlabel: 'Add a header navigation at the top of the right column with individual links.'
+          css: 'lg:w-full'
+        headernavitems:
+          type: customfields
+          label: 'Add links with label and url'
+          description: 'Please insert link-labels in the left field (keys) and urls in the right field (values).'
+
+    fieldsetsidenav:
+      type: fieldset
+      legend: 'Side Navigation'
+      fields:
+        leftcolumnheight:
+          type: checkbox
+          label: 'Navigation Full Height'
+          checkboxlabel: 'Enable this option to extend the navigation in the left column to full height and remove its scrollbar.'
+          css: 'lg:w-full'
+        collapseNav:
+          type: checkbox
+          label: 'Collapse navigation'
+          checkboxlabel: 'Add a button to collapse and expand navigation'
+          css: 'lg:w-full'
+        expand:
+          type: text
+          label: 'Label for expand button'
+          placeholder: 'expand navigation'
+          css: 'lg:w-full'
+        collapse:
+          type: text
+          label: 'Label for collapse button'
+          placeholder: 'collapse navigation'
           css: 'lg:w-full'
 
     fieldsetFonts:

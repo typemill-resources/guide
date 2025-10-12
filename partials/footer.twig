@@ -1,12 +1,12 @@
-{% if settings.themes.guide.footercolumns is not empty %}
+{% if theme.footercolumns is not empty %}
  
 	<div class="w-100 lh-copy {{ containersize }}">
 		<div class="center pv3 flex-l">
-			{% for column,key in settings.themes.guide.footercolumns %}
+			{% for column,key in theme.footercolumns %}
 
-				{% if settings.themes.guide[key] %}
+				{% if theme[key] %}
 					<div class="w-100 pv3 ph3 ph4-l tl">
-						{{ markdown(settings.themes.guide[key]) }}
+						{{ markdown(theme[key]) }}
 					</div>
 				{% endif %}
 
@@ -19,8 +19,8 @@
 <div class="w-100 center f6">
 	<div class="ph3 ph4-l">
 
-		{% if settings.themes.guide.copyrightline %}
-			{{ markdown(settings.themes.guide.copyrightlinetext) }}
+		{% if theme.copyrightline %}
+			{{ markdown(theme.copyrightlinetext) }}
 		{% else %}
 			{% set nowYear = "now"|date("Y") %}
 			{% if settings.year is empty or settings.year == nowYear %}

@@ -1,6 +1,8 @@
 {% extends '/layout.twig' %}
+{% set theme = settings.themes.guide %}
+{% set meta = metatabs.meta %}
 
-{% block title %}{{ metatabs.meta.title }}{% endblock %}
+{% block title %}{{ meta.title }}{% endblock %}
 
 {% block content %}
 
@@ -12,7 +14,7 @@
 		
 		{% include 'pages/file.twig' %}
 
-	{% elseif item.elementType == 'folder' and metatabs.meta.glossary %}
+	{% elseif item.elementType == 'folder' and meta.glossary %}
 
 		{% include 'pages/glossary.twig' %}
 	

@@ -68,6 +68,13 @@ main #content-nav a{
     border-bottom:1px solid;
     border-color: var(--colorLeftColumnHover);
 }
+.headernavi{
+    border-bottom:1px solid;
+    border-color: var(--colorLeftColumnHover);
+}
+.headerlinks a{
+    color: var(--colorRightColumnText);
+}
 .foldernav li{
     border-top:1px solid;
     border-bottom:1px solid;
@@ -98,6 +105,12 @@ main #content-nav a{
 .toolbar-icon .hidden{
     display: none;
 }
+.expandButton{
+    color: var(--colorRightColumnLinks);
+    border-color: var(--colorRightColumnLinks);
+    background-color: transparent;
+}
+
 
 form input[type="submit"],
 form button,
@@ -159,7 +172,7 @@ pre{
 }
 .expand-icon {
     display: block; /* Ensure expand icon is visible in mobile view */
-    position:absolute;
+/*    position:absolute; */
 }
 
 @media (min-width: 1000px) {

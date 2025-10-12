@@ -5,13 +5,13 @@
     <title>{% block title %}{% endblock %}</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="{{ metatabs.meta.description }}" />
-    <meta name="author" content="{{ metatabs.meta.author }}" />
+    <meta name="description" content="{{ meta.description }}" />
+    <meta name="author" content="{{ meta.author }}" />
     <link rel="canonical" href="{{ item.urlAbs }}" />
 
     {{ assets.renderMeta() }}
 
-    {% set defaultmode = (settings.themes.guide.defaultmode == 'darkmode') ? 'dark' : 'light' %}
+    {% set defaultmode = (theme.defaultmode == 'darkmode') ? 'dark' : 'light' %}
 
     <script>
 
@@ -35,67 +35,67 @@
         :root {
 
             /* left column height */
-            --leftColumnHeight: {{ settings.themes.guide.leftcolumnheight ? 'auto' : '100vh' }};
+            --leftColumnHeight: {{ theme.leftcolumnheight ? 'auto' : '100vh' }};
 
             /* Notices */
-            --colorNotice1Border: {{ settings.themes.guide.colorNoticeGrayscale ? '#000' : '#f65a3c' }};
-            --colorNotice1Text: {{ settings.themes.guide.colorNoticeGrayscale ? '#333' : '#333333' }};
-            --colorNotice1Background: {{ settings.themes.guide.colorNoticeGrayscale ? '#fafafa' : '#ffded4' }};
-            --colorNotice2Border: {{ settings.themes.guide.colorNoticeGrayscale ? '#999' : '#f6b73c' }};
-            --colorNotice2Text: {{ settings.themes.guide.colorNoticeGrayscale ? '#333' : '#333333' }};
-            --colorNotice2Background: {{ settings.themes.guide.colorNoticeGrayscale ? '#eee' : '#fff3d4' }};
-            --colorNotice3Border: {{ settings.themes.guide.colorNoticeGrayscale ? '#ccc' : '#3c7bf6' }};
-            --colorNotice3Text: {{ settings.themes.guide.colorNoticeGrayscale ? '#fff' : '#333333' }};
-            --colorNotice3Background: {{ settings.themes.guide.colorNoticeGrayscale ? '#444' : '#d4e0ff' }};
-            --colorNotice4Border: {{ settings.themes.guide.colorNoticeGrayscale ? '#000' : 'default-color-for-notice4-border' }};
-            --colorNotice4Text: {{ settings.themes.guide.colorNoticeGrayscale ? '#fff' : 'default-color-for-notice4-text' }};
-            --colorNotice4Background: {{ settings.themes.guide.colorNoticeGrayscale ? '#333' : 'default-color-for-notice4-background' }};
+            --colorNotice1Border: {{ theme.colorNoticeGrayscale ? '#000' : '#f65a3c' }};
+            --colorNotice1Text: {{ theme.colorNoticeGrayscale ? '#333' : '#333333' }};
+            --colorNotice1Background: {{ theme.colorNoticeGrayscale ? '#fafafa' : '#ffded4' }};
+            --colorNotice2Border: {{ theme.colorNoticeGrayscale ? '#999' : '#f6b73c' }};
+            --colorNotice2Text: {{ theme.colorNoticeGrayscale ? '#333' : '#333333' }};
+            --colorNotice2Background: {{ theme.colorNoticeGrayscale ? '#eee' : '#fff3d4' }};
+            --colorNotice3Border: {{ theme.colorNoticeGrayscale ? '#ccc' : '#3c7bf6' }};
+            --colorNotice3Text: {{ theme.colorNoticeGrayscale ? '#fff' : '#333333' }};
+            --colorNotice3Background: {{ theme.colorNoticeGrayscale ? '#444' : '#d4e0ff' }};
+            --colorNotice4Border: {{ theme.colorNoticeGrayscale ? '#000' : 'default-color-for-notice4-border' }};
+            --colorNotice4Text: {{ theme.colorNoticeGrayscale ? '#fff' : 'default-color-for-notice4-text' }};
+            --colorNotice4Background: {{ theme.colorNoticeGrayscale ? '#333' : 'default-color-for-notice4-background' }};
 
             /* Font Families */
-            --font-body: {{ settings.themes.guide.font|default('-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif') }};
-            --font-headline: {{ settings.themes.guide.fontheadline|default('-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif') }};
+            --font-body: {{ theme.font|default('-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif') }};
+            --font-headline: {{ theme.fontheadline|default('-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif') }};
 
             /* Light Theme */
-            --colorBrand: {{ settings.themes.guide.colorBrand|default('lightseagreen') }};
+            --colorBrand: {{ theme.colorBrand|default('lightseagreen') }};
 
-            --colorBodyBackground: {{ settings.themes.guide.colorBodyBackground|default('#ffffff') }};
+            --colorBodyBackground: {{ theme.colorBodyBackground|default('#ffffff') }};
             
-            --colorLeftColumnBackground: {{ settings.themes.guide.colorLeftColumnBackground|default('#f5f5f5') }};
-            --colorLeftColumnLinks: {{ settings.themes.guide.colorLeftColumnLinks|default('#333333') }};
-            --colorLeftColumnHover: {{ settings.themes.guide.colorLeftColumnHover|default('#e0e0e0') }};
+            --colorLeftColumnBackground: {{ theme.colorLeftColumnBackground|default('#f5f5f5') }};
+            --colorLeftColumnLinks: {{ theme.colorLeftColumnLinks|default('#333333') }};
+            --colorLeftColumnHover: {{ theme.colorLeftColumnHover|default('#e0e0e0') }};
             
-            --colorRightColumnBackground: {{ settings.themes.guide.colorRightColumnBackground|default('#ffffff') }};
-            --colorRightColumnText: {{ settings.themes.guide.colorRightColumnText|default('#333333') }};
-            --colorRightColumnLinks: {{ settings.themes.guide.colorRightColumnLinks|default('#007acc') }};
+            --colorRightColumnBackground: {{ theme.colorRightColumnBackground|default('#ffffff') }};
+            --colorRightColumnText: {{ theme.colorRightColumnText|default('#333333') }};
+            --colorRightColumnLinks: {{ theme.colorRightColumnLinks|default('#007acc') }};
             
-            --colorFooterBackground: {{ settings.themes.guide.colorFooterBackground|default('#333333') }};
-            --colorFooterText: {{ settings.themes.guide.colorFooterText|default('#f5f5f5') }};
-            --colorFooterLinks: {{ settings.themes.guide.colorFooterLinks|default('#00aced') }};        
+            --colorFooterBackground: {{ theme.colorFooterBackground|default('#333333') }};
+            --colorFooterText: {{ theme.colorFooterText|default('#f5f5f5') }};
+            --colorFooterLinks: {{ theme.colorFooterLinks|default('#00aced') }};        
         }
 
         /* Dark Theme */
         [data-theme="dark"] {
-            --colorBrand: {{ settings.themes.guide.colorBrandDark|default('teal') }};
+            --colorBrand: {{ theme.colorBrandDark|default('teal') }};
 
-            --colorBodyBackground: {{ settings.themes.guide.colorBodyBackgroundDark|default('#1a1a1a') }};
+            --colorBodyBackground: {{ theme.colorBodyBackgroundDark|default('#1a1a1a') }};
             
-            --colorLeftColumnBackground: {{ settings.themes.guide.colorLeftColumnBackgroundDark|default('#333333') }};
-            --colorLeftColumnLinks: {{ settings.themes.guide.colorLeftColumnLinksDark|default('#cccccc') }};
-            --colorLeftColumnHover: {{ settings.themes.guide.colorLeftColumnHoverDark|default('#444444') }};
+            --colorLeftColumnBackground: {{ theme.colorLeftColumnBackgroundDark|default('#333333') }};
+            --colorLeftColumnLinks: {{ theme.colorLeftColumnLinksDark|default('#cccccc') }};
+            --colorLeftColumnHover: {{ theme.colorLeftColumnHoverDark|default('#444444') }};
             
-            --colorRightColumnBackground: {{ settings.themes.guide.colorRightColumnBackgroundDark|default('#1a1a1a') }};
-            --colorRightColumnText: {{ settings.themes.guide.colorRightColumnTextDark|default('#e0e0e0') }};
-            --colorRightColumnLinks: {{ settings.themes.guide.colorRightColumnLinksDark|default('#66c2ff') }};
+            --colorRightColumnBackground: {{ theme.colorRightColumnBackgroundDark|default('#1a1a1a') }};
+            --colorRightColumnText: {{ theme.colorRightColumnTextDark|default('#e0e0e0') }};
+            --colorRightColumnLinks: {{ theme.colorRightColumnLinksDark|default('#66c2ff') }};
             
-            --colorFooterBackground: {{ settings.themes.guide.colorFooterBackgroundDark|default('#1a1a1a') }};
-            --colorFooterText: {{ settings.themes.guide.colorFooterTextDark|default('#cccccc') }};
-            --colorFooterLinks: {{ settings.themes.guide.colorFooterLinksDark|default('#66c2ff') }};
+            --colorFooterBackground: {{ theme.colorFooterBackgroundDark|default('#1a1a1a') }};
+            --colorFooterText: {{ theme.colorFooterTextDark|default('#cccccc') }};
+            --colorFooterLinks: {{ theme.colorFooterLinksDark|default('#66c2ff') }};
         }
 
     </style>
 
-    {% set containersize = settings.themes.guide.containersize|default("w-full") %}
-    {% set rightcolumnsize = settings.themes.guide.rightcolumnsize|default("mw8") %}
+    {% set containersize = theme.containersize|default("w-full") %}
+    {% set rightcolumnsize = theme.rightcolumnsize|default("mw8") %}
 
     {% block stylesheets %}
 
@@ -152,10 +152,10 @@
                     <div class="flex items-center justify-between pa3">
                         <div id="logo-container" class="flex items-center">
                             <a href="{{ base_url }}" class="dib v-mid no-underline hover-bg-transparent flex items-center">                                
-                                {% if logo and settings.themes.guide.logoimg %}
+                                {% if logo and theme.logoimg %}
                                     <img src="{{ base_url }}/{{ logo }}" alt="Logo" class="h2 mr2">
                                 {% endif %}
-                                {% if settings.themes.guide.logotext %}
+                                {% if theme.logotext %}
                                     <span class="f3">{{ settings.title }}</span>
                                 {% endif %}
                             </a>
@@ -166,36 +166,36 @@
                     </div>
 
                     <!-- Toolbar -->
-                    <div class="toolbar flex flex-wrap items-center pa3 mv2 mv4-l">
+                    <div class="toolbar flex flex-wrap items-center pa3 mb2 mb4-l">
 
                         {% if widgets %}
                             {% for index,widget in widgets %}
-                                <div id="{{ index }}" class="toolbar-icon f4 mr3">
+                                <div id="{{ index }}" class="toolbar-icon f4 mr3 mv2">
                                     {{ widget }}
                                 </div>
                             {% endfor %}
                         {% endif %}
 
-                        <span class="toolbar-icon f4 toggle-darkmode mr3">
+                        <span class="toolbar-icon f4 toggle-darkmode mr3 mv2">
                             <svg class="icon icon-sun pointer hidden"><use xlink:href="#icon-sun"></use></svg>
                             <svg class="icon icon-moon pointer hidden"><use xlink:href="#icon-moon"></use></svg>
                         </span>
 
-                        {% if settings.themes.guide.print %}
-                            <span class="toolbar-icon f4 mr3">
+                        {% if theme.print %}
+                            <span class="toolbar-icon f4 mr3 mv2">
                                 <a class="link" title="open printer dialogue" href="#" onclick="if (window.print) {window.print();}"><svg class="icon baseline icon-printer"><use xlink:href="#icon-printer"></use></svg></a>
                             </span>
                         {% endif %}
                         
                         {% if is_loggedin() %}
 
-                            {% if settings.themes.guide.editorlink and is_allowed('content', 'edit') %}
-                                <span class="toolbar-icon f4 mr3">
+                            {% if theme.editorlink and is_allowed('content', 'edit') %}
+                                <span class="toolbar-icon f4 mr3 mv2">
                                     <a class="link" title="switch to editor" href="{{ base_url }}/tm/content/visual{{ item.urlRelWoF }}"><svg class="icon baseline icon-pencil"><use xlink:href="#icon-pencil"></use></svg></a>
                                 </span>
                             {% endif %}
 
-                            <span class="toolbar-icon f4 mr3">
+                            <span class="toolbar-icon f4 mr3 mv2">
                                 <a href="{{base_url}}/tm/account">
                                     <svg class="icon baseline icon-user"><use xlink:href="#icon-user"></use></svg>
                                 </a>
@@ -205,10 +205,25 @@
 
                     </div>
 
+                    {% if theme.headernav %}
+                        <div class="headernavi pa3 mb2 mb4-l dn-l">
+                          <ul class="list ma0 pa0">
+                            {% for label,url in theme.headernavitems %}
+                            <li class="fw7 pv1 bl bw2 b--transparent">
+                              <a href="{{ url }}" class="link dim f6 fw6">{{ label }}</a>
+                            </li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                    {% endif %}
+
                     <!-- Navigation -->
                     <nav id="navigation" class="nav-list">
+                    
                         {% include 'partials/navigation.twig' %}
+                    
                     </nav>
+
                 </div>
                 <script>
                    /* initially open or close navigation */
@@ -245,21 +260,37 @@
             <!-- Main Wrapper -->
             <div class="right-column w-100">
 
-                <!-- Logo and Switch -->
-                <div class="sidebar-toggle {{ rightcolumnsize }} ph3 pv4 pb0-l flex items-center">
-                    <div id="expand-icon" class="expand-icon f5 pointer pv1 mt1">
-                        <svg class="icon icon-menu"><use xlink:href="#icon-menu"></use></svg>
+                <div class="flex w-100 {{ rightcolumnsize }} mb3 {% if theme.headernav %} headernavi {% endif %}">
+
+                    <!-- Logo and Switch -->
+                    <div class="sidebar-toggle {{ rightcolumnsize }} ph3 pv4 pb0-l flex justify-between w-100 w-auto-l">
+                        <div id="logo-container" class="flex items-center hidden-l">
+                            <a href="{{ base_url }}" class="dib v-mid no-underline hover-bg-transparent flex items-center">
+                                {% if logo and theme.logoimg %}
+                                    <img src="{{ base_url }}/{{ logo }}" alt="Logo" class="h2 mr2">
+                                {% endif %}
+                                {% if theme.logotext %}
+                                    <span class="f3">{{ settings.title }}</span>
+                                {% endif %}
+                            </a>
+                        </div>
+                        <div id="expand-icon" class="expand-icon f5 pointer pv1 mt1">
+                            <svg class="icon icon-menu"><use xlink:href="#icon-menu"></use></svg>
+                        </div>
                     </div>
-                    <div id="logo-container" class="flex items-center ml4 hidden-l">
-                        <a href="{{ base_url }}" class="dib v-mid no-underline hover-bg-transparent flex items-center">
-                            {% if logo and settings.themes.guide.logoimg %}
-                                <img src="{{ base_url }}/{{ logo }}" alt="Logo" class="h2 mr2">
-                            {% endif %}
-                            {% if settings.themes.guide.logotext %}
-                                <span class="f3">{{ settings.title }}</span>
-                            {% endif %}
-                        </a>
-                    </div>
+
+                    {% if theme.headernav %}
+                        <div class="headerlinks flex-l w-100 justify-end pa4 dn db-l">
+                          <ul class="list flex ma0 pa0">
+                            {% for label,url in theme.headernavitems %}
+                            <li class="mh2">
+                              <a href="{{ url }}" class="link dim f6 fw6">{{ label }}</a>
+                            </li>
+                            {% endfor %}
+                          </ul>
+                        </div>
+                    {% endif %}
+
                 </div>
 
                 <!-- Right Column (Main Content with Sticky Navigation) -->

@@ -1,6 +1,6 @@
 <div class="content w-100 w-70-l pv3 ph4-l pt0-l lh-copy f5 fw3">
 
-	{% if (settings.themes.guide.breadcrumb) or (settings.themes.guide.edit) or (settings.themes.guide.print) %}
+	{% if (theme.breadcrumb) or (theme.edit) or (theme.print) %}
 
 		{% include 'partials/headerline.twig' %}	
 
@@ -14,7 +14,7 @@
 
 		{{ content }}
 
-		{% if (settings.themes.guide.dateIntro) or (settings.themes.guide.author) %}
+		{% if (theme.dateIntro) or (theme.author) %}
 
 			{% include 'partials/footerline.twig' %}
 
@@ -22,11 +22,11 @@
 
 	</article>
 
-	{% if settings.themes.guide.foldernav %}
+	{% if theme.foldernav %}
 
 		{% include 'partials/foldernav.twig' %}
 
-	{% elseif settings.themes.guide.paging %}
+	{% elseif theme.paging %}
 
 		{% include 'partials/paging.twig' %}
 		

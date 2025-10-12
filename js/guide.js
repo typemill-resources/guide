@@ -56,6 +56,7 @@
 (function() {
     const navigation = document.getElementById("navigation");
 
+    /* Handle individual folder toggles */
     function toggleFolder(event) {
         const toggle = event.target.closest(".folder-toggle");
         if (!toggle) return;
@@ -70,8 +71,60 @@
         }
     }
 
-    // Listen for clicks to toggle folders
-    navigation.addEventListener("click", toggleFolder);
+    /* Handle expand / collapse all */
+    function handleExpandCollapseAll(event) {
+        const expandButton = event.target.closest("#expander");
+        if (!expandButton) return;
+
+        const expandLabel   = expandButton.dataset.expandlabel;
+        const collapseLabel = expandButton.dataset.collapselabel;
+        const folders = navigation.querySelectorAll(".folder");
+
+        let expanded = localStorage.getItem("nav-expanded") === "true";
+
+        folders.forEach(folder => {
+            const id = folder.dataset.id;
+            const content = folder.querySelector("ul");
+            if (!content) return;
+
+            if (expanded)
+            {
+                // Keep active folder open
+                if (!folder.classList.contains("active") && !folder.classList.contains("activeParent"))
+                {
+                    folder.classList.remove("open");
+                    localStorage.setItem(`folder-${id}`, false);
+                }
+            } 
+            else
+            {
+                folder.classList.add("open");
+                localStorage.setItem(`folder-${id}`, true);
+
+            }
+        });
+
+        expanded = !expanded;
+
+        expandButton.innerHTML = expanded ? collapseLabel : expandLabel ;
+        localStorage.setItem("nav-expanded", expanded);
+    }
+
+    /* Restore previous expand/collapse-all state */
+    const expButton = document.getElementById("expander");
+    if (expButton) {
+        const expandLabel   = expButton.dataset.expandlabel;
+        const collapseLabel = expButton.dataset.collapselabel;
+        const expanded      = localStorage.getItem("nav-expanded") === "true";
+
+        expButton.innerHTML = expanded ? collapseLabel : expandLabel;
+    }
+
+    // Listen for both folder toggles and global expand/collapse
+    navigation.addEventListener("click", event => {
+        toggleFolder(event);
+        handleExpandCollapseAll(event);
+    });
 
     // Mark navigation as visible after initialization
     navigation.classList.add("visible");

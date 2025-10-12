@@ -33,8 +33,13 @@
 
 {% import _self as macros %}
 
-{% if settings.themes.guide.collapseNav %}
-    <button id="expander" data-expandlabel="{{ settings.themes.guide.expand|default('expand navigation') }}" data-collapselabel="{{ settings.themes.cyanine.collapse|default('collapse navigation') }}" class="expander dim dn db-l link pointer w-100 ba pa2 mb3 f6">{{ settings.themes.cyanine.expand|default('expand navigation') }}</button>
+{% if theme.collapseNav %}
+    <button 
+    	id = "expander" 
+    	data-expandlabel = "{{ theme.expand|default('expand navigation') }}" 
+    	data-collapselabel = "{{ theme.collapse|default('collapse navigation') }}" 
+    	class = "expandButton dim dn db-l link pointer w-100 ba pa2 mb3 f6"
+    	>{{ theme.expand|default('expand navigation') }}</button>
 {% endif %}
 
 <ul class="cy-nav mainnavigation list pa0 menu f5">
