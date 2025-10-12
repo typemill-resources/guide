@@ -129,12 +129,19 @@ readymades:
       dateFormat: ''
   notion: 
     name: 'NOTION-LIKE'
-    description: 'Clean black&white design with centered content similar to the notion help center'
+    description: 'Clean black&white design with centered content, a header navigation, and an expand button'
     settings:
       containersize: 'mw9 center'
       rightcolumnsize: mw9
       logoimg: true
       logotext: true
+      headernav: true
+      headernavitems:
+          Typemill: 'https://typemill.net'
+          Start: /getting-started
+          News: /news
+      leftcolumnheight: true
+      collapseNav: true
       font: 'BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif'
       fontheadline: 'BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif'
       colorBrand: lightseagreen
