@@ -2,14 +2,14 @@
 	
 	{% if theme.breadcrumb %}
 		<div class="mw6">
-			<a class="link f-link underline-hover" href="{{ base_url }}">{{ settings.title }}</a>
+			<a class="link f-link underline-hover" href="{{ base_url }}">{{ settings.title|e }}</a>
 
 			{% for crumb in breadcrumb %}
 				&nbsp; &#x203A; &nbsp;  
 				{% if loop.last %}
-					{{ crumb.name }}
+					{{ crumb.name|e }}
 				{% else %}
-					<a class="link f-link underline-hover" href="{{ crumb.urlRel }}">{{ crumb.name }}</a>
+					<a class="link f-link underline-hover" href="{{ crumb.urlRel }}">{{ crumb.name|e }}</a>
 				{% endif %}
 			{% endfor %}
 		</div>

@@ -5,8 +5,8 @@
     <title>{% block title %}{% endblock %}</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="{{ meta.description }}" />
-    <meta name="author" content="{{ meta.author }}" />
+    <meta name="description" content="{{ meta.description|e }}" />
+    <meta name="author" content="{{ meta.author|e }}" />
     <link rel="canonical" href="{{ item.urlAbs }}" />
 
     {{ assets.renderMeta() }}
@@ -56,46 +56,46 @@
             --font-headline: {{ theme.fontheadline|default('-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif') }};
 
             /* Light Theme */
-            --colorBrand: {{ theme.colorBrand|default('lightseagreen') }};
+            --colorBrand: {{ theme.colorBrand|default('lightseagreen')|e('css') }};
 
-            --colorBodyBackground: {{ theme.colorBodyBackground|default('#ffffff') }};
+            --colorBodyBackground: {{ theme.colorBodyBackground|default('#ffffff')|e('css') }};
             
-            --colorLeftColumnBackground: {{ theme.colorLeftColumnBackground|default('#f5f5f5') }};
-            --colorLeftColumnLinks: {{ theme.colorLeftColumnLinks|default('#333333') }};
-            --colorLeftColumnHover: {{ theme.colorLeftColumnHover|default('#e0e0e0') }};
+            --colorLeftColumnBackground: {{ theme.colorLeftColumnBackground|default('#f5f5f5')|e('css') }};
+            --colorLeftColumnLinks: {{ theme.colorLeftColumnLinks|default('#333333')|e('css') }};
+            --colorLeftColumnHover: {{ theme.colorLeftColumnHover|default('#e0e0e0')|e('css') }};
             
-            --colorRightColumnBackground: {{ theme.colorRightColumnBackground|default('#ffffff') }};
-            --colorRightColumnText: {{ theme.colorRightColumnText|default('#333333') }};
-            --colorRightColumnLinks: {{ theme.colorRightColumnLinks|default('#007acc') }};
+            --colorRightColumnBackground: {{ theme.colorRightColumnBackground|default('#ffffff')|e('css') }};
+            --colorRightColumnText: {{ theme.colorRightColumnText|default('#333333')|e('css') }};
+            --colorRightColumnLinks: {{ theme.colorRightColumnLinks|default('#007acc')|e('css') }};
             
-            --colorFooterBackground: {{ theme.colorFooterBackground|default('#333333') }};
-            --colorFooterText: {{ theme.colorFooterText|default('#f5f5f5') }};
-            --colorFooterLinks: {{ theme.colorFooterLinks|default('#00aced') }};        
+            --colorFooterBackground: {{ theme.colorFooterBackground|default('#333333')|e('css') }};
+            --colorFooterText: {{ theme.colorFooterText|default('#f5f5f5')|e('css') }};
+            --colorFooterLinks: {{ theme.colorFooterLinks|default('#00aced')|e('css') }};
         }
 
         /* Dark Theme */
         [data-theme="dark"] {
-            --colorBrand: {{ theme.colorBrandDark|default('teal') }};
+            --colorBrand: {{ theme.colorBrandDark|default('teal')|e('css') }};
 
-            --colorBodyBackground: {{ theme.colorBodyBackgroundDark|default('#1a1a1a') }};
+            --colorBodyBackground: {{ theme.colorBodyBackgroundDark|default('#1a1a1a')|e('css') }};
             
-            --colorLeftColumnBackground: {{ theme.colorLeftColumnBackgroundDark|default('#333333') }};
-            --colorLeftColumnLinks: {{ theme.colorLeftColumnLinksDark|default('#cccccc') }};
-            --colorLeftColumnHover: {{ theme.colorLeftColumnHoverDark|default('#444444') }};
+            --colorLeftColumnBackground: {{ theme.colorLeftColumnBackgroundDark|default('#333333')|e('css') }};
+            --colorLeftColumnLinks: {{ theme.colorLeftColumnLinksDark|default('#cccccc')|e('css') }};
+            --colorLeftColumnHover: {{ theme.colorLeftColumnHoverDark|default('#444444')|e('css') }};
             
-            --colorRightColumnBackground: {{ theme.colorRightColumnBackgroundDark|default('#1a1a1a') }};
-            --colorRightColumnText: {{ theme.colorRightColumnTextDark|default('#e0e0e0') }};
-            --colorRightColumnLinks: {{ theme.colorRightColumnLinksDark|default('#66c2ff') }};
+            --colorRightColumnBackground: {{ theme.colorRightColumnBackgroundDark|default('#1a1a1a')|e('css') }};
+            --colorRightColumnText: {{ theme.colorRightColumnTextDark|default('#e0e0e0')|e('css') }};
+            --colorRightColumnLinks: {{ theme.colorRightColumnLinksDark|default('#66c2ff')|e('css') }};
             
-            --colorFooterBackground: {{ theme.colorFooterBackgroundDark|default('#1a1a1a') }};
-            --colorFooterText: {{ theme.colorFooterTextDark|default('#cccccc') }};
-            --colorFooterLinks: {{ theme.colorFooterLinksDark|default('#66c2ff') }};
+            --colorFooterBackground: {{ theme.colorFooterBackgroundDark|default('#1a1a1a')|e('css') }};
+            --colorFooterText: {{ theme.colorFooterTextDark|default('#cccccc')|e('css') }};
+            --colorFooterLinks: {{ theme.colorFooterLinksDark|default('#66c2ff')|e('css') }};
         }
 
     </style>
 
-    {% set containersize = theme.containersize|default("w-full") %}
-    {% set rightcolumnsize = theme.rightcolumnsize|default("mw8") %}
+    {% set containersize = theme.containersize|default("w-full")|e %}
+    {% set rightcolumnsize = theme.rightcolumnsize|default("mw8")|e %}
 
     {% block stylesheets %}
 
@@ -156,7 +156,7 @@
                                     <img src="{{ base_url }}/{{ logo }}" alt="Logo" class="h2 mr2">
                                 {% endif %}
                                 {% if theme.logotext %}
-                                    <span class="f3">{{ settings.title }}</span>
+                                    <span class="f3">{{ settings.title|e }}</span>
                                 {% endif %}
                             </a>
                         </div>
@@ -210,7 +210,7 @@
                           <ul class="list ma0 pa0">
                             {% for label,url in theme.headernavitems %}
                             <li class="fw7 pv1 bl bw2 b--transparent">
-                              <a href="{{ url }}" class="link dim f6 fw6">{{ label }}</a>
+                              <a href="{{ url }}" class="link dim f6 fw6">{{ label|e }}</a>
                             </li>
                             {% endfor %}
                           </ul>
@@ -270,7 +270,7 @@
                                     <img src="{{ base_url }}/{{ logo }}" alt="Logo" class="h2 mr2">
                                 {% endif %}
                                 {% if theme.logotext %}
-                                    <span class="f3">{{ settings.title }}</span>
+                                    <span class="f3">{{ settings.title|e }}</span>
                                 {% endif %}
                             </a>
                         </div>
@@ -284,7 +284,7 @@
                           <ul class="list flex ma0 pa0">
                             {% for label,url in theme.headernavitems %}
                             <li class="mh2">
-                              <a href="{{ url }}" class="link dim f6 fw6">{{ label }}</a>
+                              <a href="{{ url }}" class="link dim f6 fw6">{{ label|e }}</a>
                             </li>
                             {% endfor %}
                           </ul>

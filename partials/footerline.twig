@@ -2,9 +2,9 @@
 
 <div class="footerline f5 pv3">
     {% if theme.dateIntro %}
-        <p><time pubdate datetime="{{ published }}">{{ theme.dateIntro }} {{ published|date(theme.dateFormat)  }}</time></p>
+        <p><time pubdate datetime="{{ published }}">{{ theme.dateIntro|e }} {{ published|date(theme.dateFormat)  }}</time></p>
     {% endif %}
     {% if theme.author %}
-        <p><adress class="pr2">{{ theme.author }} {{ meta.author|default(settings.author) }}</adress></p>
+        <p><adress class="pr2">{{ theme.author|e }} {{ meta.author|default(settings.author)|e }}</adress></p>
     {% endif %}
 </div>

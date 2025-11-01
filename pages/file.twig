@@ -9,7 +9,7 @@
 	<article>
 
 		<header>
-			<h1>{{ title }}</h1>
+			<h1>{{ title|e }}</h1>
 		</header>
 
 		{{ content }}
@@ -29,7 +29,7 @@
             {{ markdown(theme.editintro) }}
 
             <p>
-            	<a class="underline-off link mv1 pv2 ph3 ba dim dib" title="edit" href="{{ theme.edit }}{{ item.path }}">{{ theme.editlabel|default('Edit this page') }}</a>
+            	<a class="underline-off link mv1 pv2 ph3 ba dim dib" title="edit" href="{{ theme.edit }}{{ item.path }}">{{ theme.editlabel|default('Edit this page')|e }}</a>
             <p>
         </div>
 
