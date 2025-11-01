@@ -697,3 +697,51 @@ form input[type="submit"],form button,form .button{
 form input[type="submit"]:hover,form button:hover,.button:hover{
     opacity: .8;
 }
+
+
+@media print {
+    nav, 
+    #bottompager,
+    .account,
+    footer{
+        display:  none;
+    }
+    .logo-image{
+        max-width: 150px;
+    }   
+    main{
+        padding-bottom: 0!important;
+    }
+    aside{
+        padding-top: 0!important;
+        padding-bottom: 0!important;
+    }
+    main,footer{
+        border:  0px!important;
+    }
+    body, 
+    .account, 
+    main, 
+    footer, 
+    button.expander, 
+    .notice4{
+        background: #fff!important;
+        color:  black!important;
+    }
+    article{
+        font-size: .8em;
+    }
+    article a[href]{
+        color: black;
+        text-decoration: underline;
+    }
+    article a[href]:after {
+        content: " (" attr(href) ")";
+    }
+    nav .mw6{
+        width:  100%;
+    }
+    a.tm-heading-anchor {
+        display: none;
+    }
+}

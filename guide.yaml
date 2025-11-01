@@ -1,5 +1,5 @@
 name: Guide Theme
-version: 1.3.1
+version: 1.3.2
 description: Guide is a an elegant and modern theme for documentations, manuals and knowledge bases. 
 author: Sebastian
 homepage: https://trendschau.net
@@ -523,6 +523,10 @@ forms:
           type: checkbox
           label: 'Paging'
           checkboxlabel: 'Add previous/next-links below the content'
+        homenav:
+          type: checkbox
+          label: 'Home Navigation'
+          checkboxlabel: 'Below the content on the home page add a link-tree with subpages and subfolders.'
         foldernav:
           type: checkbox
           label: 'Folder Navigation'
