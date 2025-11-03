@@ -701,10 +701,17 @@ form input[type="submit"]:hover,form button:hover,.button:hover{
 
 @media print {
     nav, 
+    .left-column,
+    .headerlinks,
     #bottompager,
     .account,
+    .editbox,
     footer{
         display:  none;
+    }
+    .sidebar-toggle #logo-container{
+        display: block;
+        visibility: visible;
     }
     .logo-image{
         max-width: 150px;
