@@ -68,6 +68,10 @@ main #content-nav a{
     border-bottom:1px solid;
     border-color: var(--colorLeftColumnHover);
 }
+.langbar{
+    border-top:1px solid;
+    border-color: var(--colorLeftColumnHover);
+}
 .headernavi{
     border-bottom:1px solid;
     border-color: var(--colorLeftColumnHover);

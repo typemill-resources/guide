@@ -165,6 +165,15 @@
                         </div>
                     </div>
 
+                    <!-- Multilang -->
+                    {% if multilang %}
+                        <div class="langbar flex flex-wrap items-center pa3 mb0 mb0">
+                            {% for lang,link in multilang %}
+                                <a class="pa2 mr1 ba link" href="{{ base_url }}{{ link }}">{{ lang }}</a>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
                     <!-- Toolbar -->
                     <div class="toolbar flex flex-wrap items-center pa3 mb2 mb4-l">
 
